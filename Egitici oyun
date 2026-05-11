@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mudu Tech | Dijital Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary-blue: #2563eb; --dark-slate: #1e293b; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fff; margin: 0; }
+        
+        .page { display: none; min-height: 100vh; }
+        .active { display: block; }
+
+        /* Frontend Tasarımı */
+        .hero-section { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; padding: 80px 0; }
+        .section-title { border-left: 5px solid var(--primary-blue); padding-left: 15px; margin-bottom: 30px; font-weight: bold; }
+        .news-card { border: none; border-radius: 15px; transition: 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .news-card:hover { transform: translateY(-5px); }
+        .profile-card { border: none; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 16px rgba(0,0,0,0.1); transition: 0.3s; }
+        .profile-card:hover { transform: scale(1.02); }
+        .profile-card img { height: 280px; object-fit: cover; }
+
+        /* Login */
+        .login-container { max-width: 400px; margin: 100px auto; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); background: white; }
+
+        /* Admin */
+        .admin-nav { background: var(--dark-slate); color: white; min-height: 100vh; padding: 20px; }
+        .admin-main { background: #f1f5f9; padding: 40px; }
+    </style>
+</head>
+<body>
+
+<section id="frontendPage" class="page active">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">MUDU TECH</a>
+            <button onclick="showPage('loginPage')" class="btn btn-outline-light btn-sm px-3">Yönetici Paneli</button>
+        </div>
+    </nav>
+
+    <div class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">MuduTechFest 2026 Başlıyor!</h1>
+            <p class="lead">Geleceğin teknolojilerini Mudanya Üniversitesi'nde keşfedin.</p>
+            <button class="btn btn-primary btn-lg mt-3 px-5">Kayıt Ol</button>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="row mb-5">
+            <div class="col-md-8">
+                <h2 class="section-title">Haberler</h2>
+                <div class="card news-card overflow-hidden mb-4">
+                    <div class="row g-0">
+                        <div class="col-md-5">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=500" class="img-fluid h-100" style="object-fit:cover;">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body">
+                                <span class="badge bg-primary mb-2">Gündem</span>
+                                <h4 class="card-title">Mudanya'da Yazılım Rüzgarı</h4>
+                                <p class="card-text text-muted">Bilgisayar Programcılığı öğrencileri tarafından hazırlanan projeler MuduTechFest kapsamında görücüye çıkıyor.</p>
+                                <p class="card-text"><small class="text-muted">6 Mayıs 2026</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <h2 class="section-title">Duyurular</h2>
+                <div class="list-group shadow-sm border-0">
+                    <div class="list-group-item bg-dark text-white fw-bold py-3">Son Bildirimler</div>
+                    <div class="list-group-item py-3">
+                        <h6 class="mb-1 text-primary">Staj Programları </h6>
+                        <small>Yaz dönemi başvuruları değerlendirme aşamasında.</small>
+                    </div>
+                    <div class="list-group-item py-3">
+                        <h6 class="mb-1 text-primary">Dil Eğitimi ve Üniversite Gezisi</h6>
+                        <small>Mülakata hak kazanan adayların listesi yayınlandı.</small>
+                    </div>
+                    <div class="list-group-item py-3">
+                        <h6 class="mb-1 text-primary">DGS Çalışma Grubu</h6>
+                        <small>Matematik ve Yazılım grubu haftalık programı.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Ekibimiz</h2>
+        <div id="frontendGrid" class="row g-4">
+            </div>
+    </div>
+</section>
+
+<section id="loginPage" class="page bg-light">
+    <div class="login-container border">
+        <h3 class="text-center mb-4">Admin Girişi</h3>
+        <div class="mb-3">
+            <label class="form-label text-muted small">Panel Şifresi</label>
+            <input type="password" id="passInput" class="form-control" placeholder="Şifrenizi yazın...">
+        </div>
+        <button onclick="checkLogin()" class="btn btn-primary w-100 py-2">Giriş Yap</button>
+        <button onclick="showPage('frontendPage')" class="btn btn-link w-100 mt-3 text-secondary text-decoration-none">← Siteye Geri Dön</button>
+        <p id="errorMsg" class="text-danger mt-3 text-center" style="display:none;">Hatalı şifre denemesi!</p>
+    </div>
+</section>
+
+<section id="adminPage" class="page">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3 admin-nav">
+                <h4 class="mb-4"><i class="fas fa-user-shield me-2"></i> MUDU ADMIN</h4>
+                <hr>
+                <nav class="nav flex-column">
+                    <a class="nav-link text-white active" href="#"><i class="fas fa-users me-2"></i> Profil Yönetimi</a>
+                    <a class="nav-link text-white" href="#" onclick="showPage('frontendPage')"><i class="fas fa-eye me-2"></i> Siteyi Gör</a>
+                    <a class="nav-link text-danger mt-5" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i> Çıkış</a>
+                </nav>
+            </div>
+            <div class="col-md-9 admin-main">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Kayıtları Düzenle</h2>
+                </div>
+
+                <div class="card border-0 shadow-sm p-4 mb-4">
+                    <h5 id="formTitle" class="mb-3">Yeni Kişi Ekle</h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="small text-muted">Ad Soyad</label>
+                            <input type="text" id="nameInp" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="small text-muted">Görev / Okul</label>
+                            <input type="text" id="roleInp" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="small text-muted">Resim URL</label>
+                            <input type="text" id="imgInp" class="form-control" placeholder="https://...">
+                        </div>
+                        <div class="col-12 text-end">
+                            <button onclick="saveData()" class="btn btn-primary px-5" id="saveBtn">Kaydet</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm overflow-hidden">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Profil</th>
+                                <th>Ad Soyad</th>
+                                <th>Görev</th>
+                                <th class="text-end pe-4">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    let db = []; // Veri tabanı simülasyonu
+    let editIdx = -1;
+
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function checkLogin() {
+        const p = document.getElementById('passInput').value;
+        if(p === "1234") {
+            showPage('adminPage');
+            document.getElementById('passInput').value = "";
+            document.getElementById('errorMsg').style.display = 'none';
+        } else {
+            document.getElementById('errorMsg').style.display = 'block';
+        }
+    }
+
+    function logout() { showPage('frontendPage'); }
+
+    function saveData() {
+        const name = document.getElementById('nameInp').value;
+        const role = document.getElementById('roleInp').value;
+        const img = document.getElementById('imgInp').value || 'https://via.placeholder.com/300x400?text=Profil';
+
+        if(!name || !role) return alert("Reis, isim ve görev kısımlarını boş geçme.");
+
+        if(editIdx === -1) {
+            db.push({name, role, img});
+        } else {
+            db[editIdx] = {name, role, img};
+            editIdx = -1;
+            document.getElementById('saveBtn').innerText = "Kaydet";
+            document.getElementById('saveBtn').className = "btn btn-primary px-5";
+        }
+
+        clearInp();
+        updateUI();
+    }
+
+    function updateUI() {
+        const table = document.getElementById('adminTable');
+        const grid = document.getElementById('frontendGrid');
+        table.innerHTML = "";
+        grid.innerHTML = "";
+
+        if(db.length === 0) {
+            grid.innerHTML = `<div class="col-12 text-center text-muted py-5"><p>Henüz ekip üyesi eklenmedi.</p></div>`;
+        }
+
+        db.forEach((item, i) => {
+            // Admin Table
+            table.innerHTML += `
+                <tr>
+                    <td class="ps-4"><img src="${item.img}" width="45" height="45" class="rounded-circle shadow-sm" style="object-fit:cover;"></td>
+                    <td class="fw-bold">${item.name}</td>
+                    <td class="text-muted">${item.role}</td>
+                    <td class="text-end pe-4">
+                        <button onclick="editItem(${i})" class="btn btn-sm btn-outline-warning me-1">Düzenle</button>
+                        <button onclick="deleteItem(${i})" class="btn btn-sm btn-outline-danger">Sil</button>
+                    </td>
+                </tr>`;
+
+            // Frontend Grid
+            grid.innerHTML += `
+                <div class="col-md-4 col-sm-6">
+                    <div class="card profile-card">
+                        <img src="${item.img}" class="card-img-top" alt="${item.name}">
+                        <div class="card-body text-center">
+                            <h5 class="card-title mb-1 fw-bold">${item.name}</h5>
+                            <p class="card-text text-primary small">${item.role}</p>
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function editItem(i) {
+        document.getElementById('nameInp').value = db[i].name;
+        document.getElementById('roleInp').value = db[i].role;
+        document.getElementById('imgInp').value = db[i].img;
+        editIdx = i;
+        document.getElementById('saveBtn').innerText = "Değişiklikleri Kaydet";
+        document.getElementById('saveBtn').className = "btn btn-warning px-5";
+    }
+
+    function deleteItem(i) {
+        if(confirm("Bu kişiyi listeden kaldırmak istediğine emin misin?")) {
+            db.splice(i, 1);
+            updateUI();
+        }
+    }
+
+    function clearInp() {
+        document.getElementById('nameInp').value = "";
+        document.getElementById('roleInp').value = "";
+        document.getElementById('imgInp').value = "";
+    }
+
+    // İlk açılışta boş liste uyarısını göster
+    updateUI();
+</script>
+
+</body>
+</html>
